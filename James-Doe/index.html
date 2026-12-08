@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>James Doe - Alignment Score Results</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+                         'Helvetica Neue', Arial, sans-serif;
+            background: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* ── Container ── */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        /* ── Header ── */
+        .header {
+            background: linear-gradient(135deg, #6B2C3A 0%, #D09038 100%);
+            color: white;
+            padding: 60px 40px;
+            text-align: center;
+        }
+        .headerTitle {
+            font-size: 2.5rem;
+            font-weight: 300;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+        .clientName {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        .headerMeta {
+            font-size: 0.95rem;
+            opacity: 0.9;
+            margin-top: 20px;
+        }
+
+        /* ── Content ── */
+        .content {
+            padding: 40px;
+        }
+
+        /* ── Score Card ── */
+        .scoreCard {
+            background: linear-gradient(135deg, #6B2C3A 0%, #8B3D4F 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 12px;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .alignmentPercentage {
+            font-size: 5rem;
+            font-weight: 700;
+            line-height: 1;
+            margin-bottom: 10px;
+        }
+        .scoreLabel {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 30px;
+        }
+        .personaName {
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+        .personaDescription {
+            font-size: 1.1rem;
+            opacity: 0.95;
+            font-style: italic;
+            line-height: 1.5;
+        }
+
+        /* ── Section ── */
+        .section {
+            margin-bottom: 40px;
+        }
+        .sectionHeader {
+            font-size: 1.8rem;
+            color: #6B2C3A;
+            border-bottom: 3px solid #D09038;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        /* ── Dimension Cards ── */
+        .dimensionCards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        .dimensionCard {
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 25px;
+            transition: all 0.3s ease;
+        }
+        .dimensionCard:hover {
+            border-color: #D09038;
+            box-shadow: 0 4px 12px rgba(208, 144, 56, 0.2);
+        }
+        .dimensionLabel {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #666;
+            margin-bottom: 10px;
+        }
+        .dimensionPersonaLabel {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #6B2C3A;
+            margin-bottom: 8px;
+        }
+        .dimensionPercentage {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #D09038;
+            margin-bottom: 15px;
+        }
+        .dimensionOutputText {
+            font-size: 0.95rem;
+            color: #555;
+            line-height: 1.5;
+        }
+
+        /* ── Bottom Line ── */
+        .bottomLine {
+            background: #fef9f0;
+            border-left: 4px solid #D09038;
+            padding: 25px;
+            margin-bottom: 40px;
+            border-radius: 4px;
+        }
+        .bottomLine h3 {
+            color: #6B2C3A;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+        .bottomLine p {
+            color: #555;
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+
+        /* ── Domain Grid ── */
+        .domainGrid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        /* domain-item classes injected by Airtable AI — use hyphens */
+        .domain-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 6px;
+            border-left: 4px solid transparent;
+        }
+        .domain-item.perfect {
+            border-left-color: #4CAF50;
+            background: #f1f8f4;
+        }
+        .domain-item.strong {
+            border-left-color: #D09038;
+            background: #fef9f0;
+        }
+        .domain-item.developing {
+            border-left-color: #E65100;
+            background: #fff8f0;
+        }
+        .domain-item.needs-attention {
+            border-left-color: #f44336;
+            background: #fff3f3;
+        }
+        .domain-name {
+            font-weight: 500;
+            color: #333;
+            font-size: 0.95rem;
+        }
+        .domain-score-badge {
+            font-weight: 700;
+            font-size: 1.2rem;
+            min-width: 50px;
+            text-align: right;
+        }
+        .domain-score-badge.perfect { color: #4CAF50; }
+        .domain-score-badge.strong { color: #D09038; }
+        .domain-score-badge.developing { color: #E65100; }
+        .domain-score-badge.needs-attention { color: #f44336; }
+
+        /* ── Recommendation Cards (injected by Airtable AI) ── */
+        .recommendation-card {
+            background: #fff;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 30px;
+            margin-bottom: 20px;
+        }
+        .recommendation-card h3 { color: #6B2C3A; margin-bottom: 15px; font-size: 1.4rem; }
+        .recommendation-card h4 { color: #D09038; margin-bottom: 8px; margin-top: 15px; font-size: 1rem; }
+        .recommendation-card p { color: #555; margin-bottom: 10px; line-height: 1.6; }
+        .recommendation-card ul { padding-left: 20px; color: #555; margin-bottom: 10px; }
+        .recommendation-card ul li { margin-bottom: 8px; line-height: 1.6; }
+
+        /* ── Detailed Recommendations wrapper ── */
+        .detailedRecommendations p { color: #555; margin-bottom: 10px; line-height: 1.6; }
+        .detailedRecommendations ul { padding-left: 20px; color: #555; margin-bottom: 10px; }
+        .detailedRecommendations ul li { margin-bottom: 8px; line-height: 1.6; }
+
+        /* ── Action Plan ── */
+        .actionPlan {
+            background: linear-gradient(135deg, #f5f5f5 0%, #ffffff 100%);
+            border: 2px solid #D09038;
+            border-radius: 8px;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+        .actionPlan h4 {
+            color: #D09038;
+            margin-bottom: 10px;
+            margin-top: 20px;
+            font-size: 1.1rem;
+        }
+        .actionPlan h4:first-child { margin-top: 0; }
+        .actionPlan p { color: #555; line-height: 1.6; margin-bottom: 10px; }
+        .actionPlan ul { padding-left: 20px; color: #555; margin-bottom: 15px; }
+        .actionPlan ul li { margin-bottom: 8px; line-height: 1.6; }
+
+        /* ── Resource List ── */
+        .resourceList {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 30px;
+            margin-bottom: 20px;
+        }
+        .resourceList h4 {
+            color: #D09038;
+            font-weight: 600;
+            margin-bottom: 10px;
+            margin-top: 20px;
+            font-size: 1rem;
+        }
+        .resourceList h4:first-child { margin-top: 0; }
+        .resourceList p { color: #555; line-height: 1.6; margin-bottom: 10px; }
+        .resourceList ul { padding-left: 20px; color: #555; margin-bottom: 10px; }
+        .resourceList ul li { margin-bottom: 8px; line-height: 1.6; }
+        .resourceList strong { color: #333; }
+
+/* ── AI Formatted Content ── */
+.aiSubheader {
+  color: #D09038;
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 1.4rem 0 0.4rem 0;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.aiList {
+  margin: 0.5rem 0 1rem 1.2rem;
+  padding: 0;
+}
+
+.aiList li {
+  margin-bottom: 0.5rem;
+  line-height: 1.6;
+  color: #555;
+}
+
+        /* ── Footer ── */
+        .footer {
+            background: #6B2C3A;
+            color: white;
+            text-align: center;
+            padding: 40px;
+        }
+        .footer h3 { margin-bottom: 15px; }
+        .footer p { opacity: 0.9; margin-bottom: 10px; }
+        .ctaButton {
+            display: inline-block;
+            background: #D09038;
+            color: white;
+            border-radius: 6px;
+            padding: 15px 40px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+        }
+        .ctaButton:hover {
+            background: #b87b2e;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        /* ── Responsive ── */
+        @media (max-width: 768px) {
+            .header { padding: 40px 20px; }
+            .headerTitle { font-size: 2rem; }
+            .clientName { font-size: 1.5rem; }
+            .content { padding: 20px; }
+            .alignmentPercentage { font-size: 4rem; }
+            .dimensionCards { grid-template-columns: 1fr; }
+            .domainGrid { grid-template-columns: 1fr; }
+        }
+
+        @media print {
+            body { background: white; }
+            .container { box-shadow: none; }
+            .ctaButton { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <!-- Header -->
+        <div class="header">
+            <h1 class="headerTitle">Your Alignment Score Results</h1>
+            <div class="clientName">James Doe</div>
+            <div class="headerMeta">
+                Personal Growth Guide | 2026-12-08<br>
+                Assessment: The Alignment Score | Coach: Chris Hoffman, Alignment Psychiatry
+            </div>
+        </div>
+
+        <div class="content">
+
+            <!-- Score Card -->
+            <div class="scoreCard">
+                <div class="alignmentPercentage">75%</div>
+                <div class="scoreLabel">Overall Alignment Score</div>
+                <div class="personaName">Flexible Strategist</div>
+                <div class="personaDescription">Your adaptability is a superpower, but it can also become a trap if you're so flexible that nothing ever solidifies. The future doesn't need to be rigid, but it does need stakes. What are you building toward that matters enough to protect? Not every opportunity is your opportunity. Start saying no to things that don't serve the vision — even if that vision is still forming. Flexibility works best when you know what you're flexing around.</div>
+            </div>
+
+            <!-- Your Journey -->
+            <section class="section">
+                <h2 class="sectionHeader">Your Journey</h2>
+                <div class="dimensionCards">
+                    <div class="dimensionCard">
+                        <div class="dimensionLabel">PAST</div>
+                        <div class="dimensionPersonaLabel">Phoenix</div>
+                        <div class="dimensionPercentage">86%</div>
+                        <div class="dimensionOutputText">At 86%, your Phoenix score reflects real integration work—your past informs you now rather than running the show, and your Overall Alignment Score of 75 shows that groundedness carrying into other areas of your life. Core Beliefs & Identity stands out as your strongest domain: you've built a self-definition that's solid but not rigid, which is rare and hard-won. Self-Acceptance & Forgiveness is where some edge remains—a worthwhile next layer to soften, not a flaw in the work you've already done.</div>
+                    </div>
+                    <div class="dimensionCard">
+                        <div class="dimensionLabel">PRESENT</div>
+                        <div class="dimensionPersonaLabel">Tightrope Walker</div>
+                        <div class="dimensionPercentage">74%</div>
+                        <div class="dimensionOutputText">Right now you're walking a tightrope that's more balanced than it feels—your work genuinely aligns with your values, giving you a steady center that most people spend years searching for. But gratitude is lagging behind everything else, which means your nervous system is staying on alert for what's broken instead of registering what's actually holding steady. Since you're performing solidly but not yet at full stride, this is exactly the kind of gap where outside strategy and accountability—like a coach—could sharpen what's already working rather than fix what's wrong.</div>
+                    </div>
+                    <div class="dimensionCard">
+                        <div class="dimensionLabel">FUTURE</div>
+                        <div class="dimensionPersonaLabel">Pathfinder</div>
+                        <div class="dimensionPercentage">67%</div>
+                        <div class="dimensionOutputText">With a Future Percentage of 67%, you're a Pathfinder with real clarity about where you're headed—your Goals & Ambition score shows you build purposeful, values-driven goals rather than chasing someone else's version of success. But that clear sense of direction is undercut by Financial Security & Intentionality, which is pulling you into reactive, overwhelmed decision-making around money. Your future isn't foggy because you lack vision—it's unsteady because the financial foundation beneath that vision feels shaky, and building one simple system for visibility could turn your ambition into real momentum.</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- The Bottom Line -->
+            <div class="bottomLine">
+                <h3>The Bottom Line</h3>
+                <p>Your overall alignment score of 75.00 places you in a strong, solidly aligned range, meaning your values, actions, and sense of self are largely working in harmony, with room to sharpen a few key areas.</p><p>Your clearest strength is Work and Purpose, tied with Core Beliefs and Identity at 4.75, showing that you have built a profession and sense of meaning that strongly reflects who you are.</p><p>Your most urgent opportunity is Financial Security, scoring just 2.00, signaling that unresolved money concerns are likely undermining the stability and freedom your other strengths have created.</p>
+            </div>
+
+            <!-- 13 Domains Summary -->
+<section class="section">
+    <h2 class="sectionHeader">13 Domains Summary</h2>
+    <div class="domainGrid">
+        <div class="domain-item strong"><span class="domain-name">Core Beliefs & Identity</span><span class="domain-score-badge strong">4.75</span></div>
+<div class="domain-item strong"><span class="domain-name">Work & Purpose</span><span class="domain-score-badge strong">4.75</span></div>
+<div class="domain-item strong"><span class="domain-name">Self-Acceptance & Forgiveness</span><span class="domain-score-badge strong">4.00</span></div>
+<div class="domain-item strong"><span class="domain-name">Temperament Awareness</span><span class="domain-score-badge strong">4.00</span></div>
+<div class="domain-item strong"><span class="domain-name">Self-Awareness & EQ</span><span class="domain-score-badge strong">4.00</span></div>
+<div class="domain-item strong"><span class="domain-name">Learning & Growth Orientation</span><span class="domain-score-badge strong">4.00</span></div>
+<div class="domain-item developing"><span class="domain-name">Goals & Ambition</span><span class="domain-score-badge developing">3.67</span></div>
+<div class="domain-item developing"><span class="domain-name">Courage & Resilience</span><span class="domain-score-badge developing">3.67</span></div>
+<div class="domain-item developing"><span class="domain-name">Meaning & Contribution</span><span class="domain-score-badge developing">3.67</span></div>
+<div class="domain-item developing"><span class="domain-name">Habits, Health & Energy</span><span class="domain-score-badge developing">3.50</span></div>
+<div class="domain-item developing"><span class="domain-name">Relationships & Authenticity</span><span class="domain-score-badge developing">3.25</span></div>
+<div class="domain-item needs-attention"><span class="domain-name">⚠️ Gratitude</span><span class="domain-score-badge needs-attention">2.50</span></div>
+<div class="domain-item needs-attention"><span class="domain-name">⚠️ Financial Security & Intentionality</span><span class="domain-score-badge needs-attention">2.00</span></div>
+    </div>
+</section>
+
+<!-- What's Working -->
+<section class="section">
+    <h2 class="sectionHeader">What's Working: Your Strengths</h2>
+    <div class="recommendation-card"><h3>Core Beliefs & Identity (4.75/5)</h3><p>Your score reveals a deeply settled sense of self, one built on examined values rather than borrowed assumptions. As a psychiatrist, you likely spend your days helping others untangle their identities from their pasts, and this score suggests you've done that work for yourself too. You know who you are independent of your role, your diagnoses, or your patients' projections onto you.</p><h4>Why This Matters For You</h4><p>In midlife, many professionals in intense caregiving fields experience identity drift or burnout precisely because their sense of self was never fully separated from their work. Your stable identity foundation protects you from that erosion and gives you a steady internal reference point during clinically demanding or emotionally heavy periods.</p><h4>How to Leverage This</h4><p>Use this clarity to mentor younger clinicians or trainees who are still forming their professional identity, since your grounded perspective can model what a well-differentiated sense of self looks like in practice.</p></div><div class="recommendation-card"><h3>Work & Purpose (4.75/5)</h3><p>This score shows that your professional life feels genuinely aligned with what you value, not just a role you perform out of obligation or habit. For someone in psychiatry, where burnout and compassion fatigue are common by your career stage, this level of alignment is a strong signal that you chose and shaped a career that matches your internal sense of meaning.</p><h4>Why This Matters For You</h4><p>At 35 to 44, many physicians face a critical juncture where purpose either deepens or gives way to cynicism. Your high score suggests you are on the deepening path, which protects against the disillusionment that often derails mid-career clinicians.</p><h4>How to Leverage This</h4><p>Consider formalizing this alignment by taking on a project, such as teaching, writing, or program development, that lets you articulate and pass on the purpose you've built, reinforcing it for yourself while extending its impact.</p></div>
+</section>
+
+            <!-- What Needs Attention -->
+            <section class="section">
+                <h2 class="sectionHeader">What Needs Attention</h2>
+                <p>Financial Security & Intentionality (2.00/5)
+This score suggests money matters may feel disconnected from your daily intentions, possibly leaving decisions reactive rather than deliberate. For a psychiatrist in your 35-44 range, this often reflects a career so focused on caring for others that personal financial planning gets quietly deprioritized. The gap here isn't about lacking capability, it's about lacking consistent attention.</p><p>Why This Matters For You
+At this stage of a psychiatry career, income tends to stabilize or grow, making this the window where intentional financial habits compound most powerfully. Without deliberate structure now, the mid-career years can pass without the security this profession's income potential should afford you.</p><p>Gratitude (2.50/5)
+This score points to a tendency to move quickly past the good, likely due to a mind trained to scan for problems and risk, a natural byproduct of clinical work. It suggests you may recognize positive moments intellectually without fully letting them register emotionally. This isn't negativity, it's an attention pattern shaped by your role.</p><p>Why This Matters For You
+In psychiatry, where you absorb difficulty and distress daily, low gratitude can quietly erode resilience over time. Rebuilding this muscle isn't indulgent, it's protective, helping sustain the empathy your work and relationships depend on.</p>
+            </section>
+
+            <!-- Personalized Recommendations -->
+            <section class="section">
+                <h2 class="sectionHeader">Your Personalized Recommendations</h2>
+                <div class="detailedRecommendations">
+                    <p>Your scores paint a picture of someone who has built real strength in understanding who they are and extending grace to themselves, while trust in how that self shows up with others lags behind. The past feels resolved and integrated at 86 percent, the present is solid and workable at 74 percent, but the future dims a bit at 67 percent, suggesting the uncertainty isn't about what happened or what's happening now, but about what you're willing to let yourself want or expect going forward.</p><p>The lowest score, Relationships and Authenticity at 3.25, is the area doing the most quiet work in your life right now. This isn't a character flaw, it's a signal. Research on authenticity in close relationships consistently shows that the gap between how we present and how we actually feel is what drains energy and erodes trust over time, not the relationships themselves. Given your identity and self-acceptance scores are comparatively strong, you likely know who you are, the harder part is letting that version of you be fully visible to the people closest to you, especially given the emotional labor that comes with your profession.</p><p>Given the nature of your work, you are likely well-versed in therapeutic frameworks already, so the recommendation here isn't therapy in the traditional sense. A peer consultation group or a trusted clinical supervisor relationship, where you are the one being witnessed rather than witnessing others, could offer the kind of authentic exposure that's harder to access in everyday relationships.</p><p>Pick one person you trust and tell them one true thing this week that you would normally edit or soften before saying out loud.</p><p>Schedule a recurring hour, even monthly, with a peer or supervisor where the explicit purpose is your own processing, not case consultation.</p><p>Notice this week when you're performing competence versus when you're being honest about uncertainty, and write down three moments where you caught the difference.</p><p>Ask one person close to you what they think you're not telling them, and sit with the answer without correcting or explaining.</p><p>Before making a decision about the next year of your life, write down what you actually want separate from what seems reasonable or expected, even if the two don't match yet.</p>
+                </div>
+            </section>
+
+            <!-- Action Plan -->
+            <section class="section">
+                <h2 class="sectionHeader">Your Action Plan</h2>
+                <div class="actionPlan">
+                    <p>Your Past foundation is strong — keep doing what's working.</p><h4 class="aiSubheader">Present: Gratitude
+Week 1: Tonight, write down one thing that did not go wrong today.
+Weeks 2-4: Each evening, add one thing that did not go wrong to the same list.
+Months 2-3: Every Sunday, reread that week's entries for five minutes.</h4><h4 class="aiSubheader">Future: Financial Security & Intentionality
+Week 1: On Saturday, write down the current balance of one bank account.
+Weeks 2-4: Each Saturday, add that week's transactions from the account to your list.
+Months 2-3: Each Saturday, review your list for 10 minutes, and if you want extra structure for closing the gap between your finances and your goals, a coach can help.</h4>
+                </div>
+            </section>
+
+            <!-- Recommended Resources -->
+            <section class="section">
+                <h2 class="sectionHeader">Recommended Resources</h2>
+                <div class="resourceList">
+                    <h4 class="aiSubheader">Books</h4><p>The Psychology of Money by Morgan Housel — Since financial anxiety is less about math and more about mindset, this reframes money decisions around behavior and emotional safety rather than numbers alone.</p><p>Get Good with Money by Tiffany Aliche — A step-by-step approach to building financial visibility, perfect for turning avoidance into one clear, achievable system.</p><h4 class="aiSubheader">Practices</h4><p>Daily Gratitude Anchor — Each night, write down one thing that didn't go wrong that day, training your brain to notice stability alongside problems.</p><p>Money Visibility Check-In — Once a week, spend ten minutes reviewing where your money went, with no judgment, just observation.</p><h4 class="aiSubheader">Tools</h4><p>Monarch Money — Tracks spending and net worth automatically so you can build financial clarity without manual spreadsheets; find it at monarchmoney.com.</p><h4 class="aiSubheader">Professional Support</h4><p>Coaching for Financial Confidence and Daily Awareness — An ICF-certified coach can help you build the small, repeatable systems that turn financial overwhelm into structure and sharpen your attention toward what's already working. Find coaches at coachingfederation.org/find-a-coach or explore Alignment Psychiatry at alignmentpsychiatry.com for high-achieving professionals.</p>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <h3>Ready to Dive Deeper?</h3>
+            <p>Questions about your results? Ready to create your personalized optimization strategy?</p>
+            <p>Schedule a session to discuss your alignment journey.</p>
+            <a href="https://calendar.app.google/2DqkJJVVkHsFuekQ8" class="ctaButton">Book Your Strategy Call</a>
+            <p style="margin-top: 30px; font-size: 0.9rem;">
+                Coach Chris Hoffman<br>
+                Alignment Psychiatry<br>
+                dr.hoffman@alignmentpsychiatry.com
+            </p>
+        </div>
+
+    </div>
+</body>
+</html>
